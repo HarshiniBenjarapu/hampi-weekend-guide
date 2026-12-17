@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * Sandstone & Palm Design Tokens
+ * Defined once here and reused across all components.
+ */
+:root {
+  /* Light sand: warm neutral canvas used for the page background and footer text */
+  --color-sand: #F7F1E5;
+
+  /* Palm green: deep botanical green used for headings and the footer background */
+  --color-palm: #2F4A35;
+
+  /* Terracotta: earthy burnt-clay accent used for action buttons and tip labels */
+  --color-terracotta: #A84B2A;
+
+  /* Deep terracotta: darker shade for button hover and keyboard focus states */
+  --color-terracotta-hover: #8E3D20;
+
+  /* Dark brown: rich espresso tone used for body copy for comfortable reading contrast */
+  --color-espresso: #33271E;
+
+  /* Muted brown: softer secondary tone for subtle captions and dividers */
+  --color-espresso-muted: #5C4B3E;
+
+  /* Warm card surface: soft ivory-cream background for highlight cards */
+  --color-card: #FFFDF8;
+
+  /* Card hairline border: subtle warm tint separating card edges from the sand canvas */
+  --color-card-border: rgba(51, 39, 30, 0.08);
+
+  /* Card soft shadow: gentle ambient elevation under each highlight card */
+  --shadow-card: 0 10px 28px -8px rgba(51, 39, 30, 0.1);
+
+  /* Card hover shadow: slightly deeper lift when hovering over a highlight card */
+  --shadow-card-hover: 0 16px 36px -10px rgba(51, 39, 30, 0.16);
+
+  /* Hero overlay: dark warm scrim so white hero text stays readable over photography */
+  --color-hero-overlay: rgba(24, 17, 12, 0.56);
+
+  /* White text: crisp contrast color for hero headlines and terracotta button labels */
+  --color-white: #FFFFFF;
+
+  /* Font families: editorial serif for headings, clean geometric sans for body copy */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Enable smooth scrolling for in-page anchor links like #highlights and #top */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect user motion preferences by disabling smooth scroll and transitions when requested */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Apply base Sandstone & Palm page background, body typography, and overflow guard */
+body {
+  margin: 0;
+  background-color: var(--color-sand);
+  color: var(--color-espresso);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Utility class to apply the Playfair Display heading font cleanly */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Highlight card styling with 16px rounded corners, soft shadow, and subtle hover lift */
+.highlight-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Warm dark gradient scrim over the hero photograph for crisp white text contrast */
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    var(--color-hero-overlay) 0%,
+    rgba(20, 14, 10, 0.72) 100%
+  );
+}
+
+/* Styled Sandstone & Palm fallback surface shown if an image fails to load */
+.fallback-surface {
+  background: linear-gradient(
+    135deg,
+    var(--color-palm) 0%,
+    var(--color-espresso) 100%
+  );
+  color: var(--color-sand);
+}
+
